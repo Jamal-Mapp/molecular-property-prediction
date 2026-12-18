@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite it as below."
+title: "Molecular Property Prediction: Representations and MolVision Reproductions"
+type: software
+authors:
+  - family-names: Mapp
+    given-names: Jamal
+license: MIT
+repository-code: "https://github.com/Jamal-Mapp/molecular-property-prediction"
+abstract: "Living research repository on molecular representations, ESOL-V dataset analysis, and MolVision ESOL-V and BBBP-V reproductions."

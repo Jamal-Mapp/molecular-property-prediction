@@ -1,0 +1,11 @@
+# Packages imported by the scripts in this repository.
+# Versions are not pinned because the versions used for the reported runs are not recorded.
+datasets
+matplotlib
+numpy
+pandas
+rdkit
+scipy
+scikit-learn
+torch
+transformers
