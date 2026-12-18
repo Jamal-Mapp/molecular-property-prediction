@@ -204,6 +204,8 @@ molecular-property-prediction/
 ├── README.md
 ├── LICENSE
 ├── .gitignore
+├── CITATION.cff
+├── requirements.txt
 │
 ├── analysis/
 │   ├── 01_esol_v_visual_inspection.py
@@ -219,3 +221,42 @@ molecular-property-prediction/
 └── bbbp-v/
     ├── README.md
     └── bbbp_v_evaluation.py
+
+---
+
+# Setup and Reproduction
+
+The exact package versions used for the reported runs are not recorded. The scripts import:
+
+- `analysis/`: `datasets`, `matplotlib`, `numpy`, `pandas`, `rdkit`
+- `esol-v/`: `datasets`, `numpy`, `pandas`, `scipy`, `scikit-learn`, `torch`, `transformers`
+- `bbbp-v/`: `datasets`, `numpy`, `pandas`, `scikit-learn`, `torch`, `transformers`
+
+`requirements.txt` lists these packages without version pins. The evaluation scripts load `Qwen/Qwen-VL-Chat-Int4` with `trust_remote_code=True` and check for CUDA, so a CUDA GPU is expected for the reproductions.
+
+```bash
+pip install -r requirements.txt
+
+# Dataset analysis (ESOL-V)
+python analysis/01_esol_v_visual_inspection.py
+# ... through analysis/05_esol_v_scaffold_analysis.py
+
+# MolVision reproductions
+python esol-v/esol_v_evaluation.py
+python bbbp-v/bbbp_v_evaluation.py
+```
+
+Output locations, as written by the scripts:
+
+- `esol-v/esol_v_evaluation.py` writes to `esol-v/results/`.
+- `bbbp-v/bbbp_v_evaluation.py` writes to `~/molvision-esol-reproduction/results/bbbp/` (outside the repository), using file names that start with `Qwen_BBBP_V_SMILES_2_full410_`. The file names listed under "Output Files" in [`bbbp-v/README.md`](./bbbp-v/README.md) do not match these.
+
+## Evidence and provenance notes
+
+- The result tables in this README and in `bbbp-v/README.md` are as reported from the original runs. The generated `results/` files are not committed, so the values cannot be checked against stored outputs from this repository alone.
+- The ESOL-V section describes metrics but reports no ESOL-V metric values.
+- Descriptor correlations are exploratory associations, as stated above, not model-performance results.
+
+## Citation
+
+See [`CITATION.cff`](./CITATION.cff).
